@@ -53,13 +53,14 @@ app.get('/api/health', (req, res) => {
 // Import routes
 const authRoutes = require('./routes/auth');
 const contentRoutes = require('./routes/content');
+const messageRoutes = require('./routes/messages');
 
 // API Routes
 app.use('/api/admin/auth', authRoutes);
 app.use('/api/content', contentRoutes);
+app.use('/api/messages', messageRoutes);
 
 // Future routes
-// app.use('/api/contact', require('./routes/contact'));
 // app.use('/api/schedule', require('./routes/schedule'));
 // app.use('/api/chat', require('./routes/chat'));
 
