@@ -2,6 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 const dotenv = require('dotenv');
+const path = require('path');
 
 // Load environment variables
 dotenv.config();
@@ -16,6 +17,9 @@ app.use(cors({
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// Static file serving for uploads
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // MongoDB Connection
 const connectDB = async () => {
@@ -32,6 +36,10 @@ const connectDB = async () => {
 
 // Connect to MongoDB
 connectDB();
+
+// Start scheduled publishing for blogs
+const { startScheduler } = require('./utils/scheduledPublishing');
+startScheduler();
 
 // Basic route
 app.get('/', (req, res) => {
@@ -54,11 +62,13 @@ app.get('/api/health', (req, res) => {
 const authRoutes = require('./routes/auth');
 const contentRoutes = require('./routes/content');
 const messageRoutes = require('./routes/messages');
+const blogRoutes = require('./routes/blog');
 
 // API Routes
 app.use('/api/admin/auth', authRoutes);
 app.use('/api/content', contentRoutes);
 app.use('/api/messages', messageRoutes);
+app.use('/api/blog', blogRoutes);
 
 // Future routes
 // app.use('/api/schedule', require('./routes/schedule'));
