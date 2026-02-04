@@ -8,6 +8,9 @@ const {
   companyController,
   achievementController,
   contentSectionController,
+  serviceController,
+  globalPresenceController,
+  leadershipPhilosophyController,
   getActiveHero,
   getAllActiveContent
 } = require('../controllers/contentController');
@@ -63,5 +66,26 @@ router.get('/admin/section/:id', authenticate, contentSectionController.getById)
 router.post('/admin/section', authenticate, contentSectionController.create);
 router.put('/admin/section/:id', authenticate, contentSectionController.update);
 router.delete('/admin/section/:id', authenticate, contentSectionController.delete);
+
+// Service Routes
+router.get('/admin/service', authenticate, serviceController.getAll);
+router.get('/admin/service/:id', authenticate, serviceController.getById);
+router.post('/admin/service', authenticate, serviceController.create);
+router.put('/admin/service/:id', authenticate, serviceController.update);
+router.delete('/admin/service/:id', authenticate, serviceController.delete);
+
+// Global Presence Routes
+router.get('/admin/global-presence', authenticate, globalPresenceController.getAll);
+router.get('/admin/global-presence/:id', authenticate, globalPresenceController.getById);
+router.post('/admin/global-presence', authenticate, globalPresenceController.create);
+router.put('/admin/global-presence/:id', authenticate, globalPresenceController.update);
+router.delete('/admin/global-presence/:id', authenticate, globalPresenceController.delete);
+
+// Leadership Philosophy Routes
+router.get('/admin/leadership-philosophy', authenticate, leadershipPhilosophyController.getAll);
+router.get('/admin/leadership-philosophy/:id', authenticate, leadershipPhilosophyController.getById);
+router.post('/admin/leadership-philosophy', authenticate, leadershipPhilosophyController.create);
+router.put('/admin/leadership-philosophy/:id', authenticate, leadershipPhilosophyController.update);
+router.delete('/admin/leadership-philosophy/:id', authenticate, leadershipPhilosophyController.delete);
 
 module.exports = router;

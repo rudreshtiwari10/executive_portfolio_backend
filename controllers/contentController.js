@@ -4,6 +4,9 @@ const Expertise = require('../models/Expertise');
 const Company = require('../models/Company');
 const Achievement = require('../models/Achievement');
 const ContentSection = require('../models/ContentSection');
+const Service = require('../models/Service');
+const GlobalPresence = require('../models/GlobalPresence');
+const LeadershipPhilosophy = require('../models/LeadershipPhilosophy');
 
 // Generic CRUD operations factory
 const createCrudController = (Model, modelName) => {
@@ -137,6 +140,9 @@ const expertiseController = createCrudController(Expertise, 'Expertise');
 const companyController = createCrudController(Company, 'Company');
 const achievementController = createCrudController(Achievement, 'Achievement');
 const contentSectionController = createCrudController(ContentSection, 'Content Section');
+const serviceController = createCrudController(Service, 'Service');
+const globalPresenceController = createCrudController(GlobalPresence, 'Global Presence');
+const leadershipPhilosophyController = createCrudController(LeadershipPhilosophy, 'Leadership Philosophy');
 
 // Get active hero section (public route)
 const getActiveHero = async (req, res) => {
@@ -166,13 +172,16 @@ const getActiveHero = async (req, res) => {
 // Get all active content (public route)
 const getAllActiveContent = async (req, res) => {
   try {
-    const [hero, about, expertises, companies, achievements, contentSections] = await Promise.all([
+    const [hero, about, expertises, companies, achievements, contentSections, services, globalPresence, leadershipPhilosophy] = await Promise.all([
       HeroSection.findOne({ isActive: true }),
       AboutSection.findOne({ isActive: true }),
       Expertise.find({ isActive: true }).sort({ order: 1 }),
       Company.find({ isActive: true }).sort({ order: 1 }),
       Achievement.find({ isActive: true }).sort({ order: 1 }),
-      ContentSection.find({ isActive: true }).sort({ order: 1 })
+      ContentSection.find({ isActive: true }).sort({ order: 1 }),
+      Service.find({ isActive: true }).sort({ displayOrder: 1 }),
+      GlobalPresence.find({ isActive: true }).sort({ displayOrder: 1 }),
+      LeadershipPhilosophy.find({ isActive: true }).sort({ displayOrder: 1 })
     ]);
 
     res.status(200).json({
@@ -183,7 +192,10 @@ const getAllActiveContent = async (req, res) => {
         expertises,
         companies,
         achievements,
-        contentSections
+        contentSections,
+        services,
+        globalPresence,
+        leadershipPhilosophy
       }
     });
   } catch (error) {
@@ -202,6 +214,9 @@ module.exports = {
   companyController,
   achievementController,
   contentSectionController,
+  serviceController,
+  globalPresenceController,
+  leadershipPhilosophyController,
   getActiveHero,
   getAllActiveContent
 };
