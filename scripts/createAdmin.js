@@ -19,38 +19,33 @@ const connectDB = async () => {
 // Create admin user
 const createAdmin = async () => {
   try {
+    const username = process.env.ADMIN_USERNAME;
+    const email = process.env.ADMIN_EMAIL;
+    const password = process.env.ADMIN_PASSWORD;
+
+    if (!username || !email || !password) {
+      console.error('Missing required environment variables.');
+      console.error('Set ADMIN_USERNAME, ADMIN_EMAIL, and ADMIN_PASSWORD in your .env file before running this script.');
+      return;
+    }
+
     // Check if admin already exists
-    const existingAdmin = await Admin.findOne({ username: 'admin' });
+    const existingAdmin = await Admin.findOne({ username });
 
     if (existingAdmin) {
       console.log('Admin user already exists!');
-      console.log('Username:', existingAdmin.username);
-      console.log('Email:', existingAdmin.email);
       return;
     }
 
     // Create new admin
     const admin = await Admin.create({
-      username: 'admin',
-      email: 'abhishek.ceo@countryedu.com',
-      password: 'admin123', // This will be hashed automatically
+      username,
+      email,
+      password,
       role: 'superadmin'
     });
 
-    console.log('✅ Admin user created successfully!');
-    console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-    console.log('Username:', admin.username);
-    console.log('Email:', admin.email);
-    console.log('Password: admin123');
-    console.log('Role:', admin.role);
-    console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-    console.log('⚠️  IMPORTANT: Change the password after first login!');
-    console.log('');
-    console.log('Login URL: http://localhost:4006/api/admin/auth/login');
-    console.log('');
-    console.log('Use these credentials to login:');
-    console.log('POST /api/admin/auth/login');
-    console.log(JSON.stringify({ username: 'admin', password: 'admin123' }, null, 2));
+    console.log('Admin user created successfully!');
 
   } catch (error) {
     console.error('Error creating admin:', error.message);

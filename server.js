@@ -37,6 +37,15 @@ const connectDB = async () => {
 // Connect to MongoDB
 connectDB();
 
+// Load AI vector store
+try {
+  const { loadVectors } = require('./ai/lib/retriever');
+  loadVectors();
+} catch (err) {
+  console.warn('AI vector store not loaded:', err.message);
+  console.warn('Run: node ai/scripts/ingest.js to set up the AI assistant');
+}
+
 // Start scheduled publishing for blogs
 const { startScheduler } = require('./utils/scheduledPublishing');
 startScheduler();
@@ -70,9 +79,11 @@ app.use('/api/content', contentRoutes);
 app.use('/api/messages', messageRoutes);
 app.use('/api/blog', blogRoutes);
 
+// CEO AI Chat
+app.use('/api/ceo-chat', require('./ai/routes/chat'));
+
 // Future routes
 // app.use('/api/schedule', require('./routes/schedule'));
-// app.use('/api/chat', require('./routes/chat'));
 
 // Error handling middleware
 app.use((err, req, res, next) => {
